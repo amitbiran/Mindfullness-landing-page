@@ -84,7 +84,10 @@ p + p { margin-top: .84em; }
 .audience { background: var(--mist); }
 .audience .block { padding-block: 3.8rem; }
 .audience h2 { margin: 0; }
-.audience strong { display: block; margin-top: .65em; }
+.audience ul { list-style: disc; padding-inline-start: 1.1em; }
+.audience li + li { margin-block-start: .4em; }
+.audience li::marker { font-size: .75em; }
+.audience strong { display: block; margin-top: 1.15em; }
 .host { display: flex; align-items: center; gap: 8%; max-width: 1040px; }
 .host img { width: 33%; object-fit: cover; aspect-ratio: 1; border-radius: 50%; object-position: 50% 21%; }
 .join { background: var(--ink); color: var(--paper); }
