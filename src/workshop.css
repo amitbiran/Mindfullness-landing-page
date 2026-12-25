@@ -65,23 +65,22 @@ p + p { margin-top: .84em; }
 .moments li {
   display: grid;
   place-items: center;
-  min-height: 144px;
-  padding: 1.25rem;
+  min-height: 5.4rem;
+  padding: .85rem;
   background: rgb(255 255 255 / 48%);
   border: 1px solid var(--line);
   border-radius: 8px;
   line-height: 1.5;
   text-wrap: balance;
 }
-.pains p { max-width: 32em; margin-inline: auto; font-size: 1.14rem; text-wrap: balance; }
+.pains p { max-width: 32em; margin-inline: auto; font-size: 1.14rem; font-weight: 600; text-wrap: balance; }
 .practice { background: #e8eae3; }
 .practice .split { grid-template-columns: 1fr 1fr; gap: 6%; }
 .practice li { display: flex; gap: .9em; padding-block: .7em; }
 .practice li + li { border-top: 1px solid var(--line); }
 .practice li span { color: #915a40; font-variant-numeric: tabular-nums; }
 .room { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 48% 48% 6px 6px; }
-.takeaway { max-width: 700px; }
-.key { border-right: 3px solid var(--clay); padding-right: 1em; font-weight: 600; }
+.practice-note { margin-top: .85rem; font-weight: 600; }
 .audience { background: var(--mist); }
 .audience .block { padding-block: 3.8rem; }
 .audience h2 { margin: 0; }
@@ -106,7 +105,7 @@ p + p { margin-top: .84em; }
 }
 @media (max-width: 900px) {
   .moments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .moments li { min-height: 130px; padding: .9rem; }
+  .moments li { min-height: 5rem; padding: .75rem; }
   .facts ul { grid-template-columns: 1fr 1fr; row-gap: 1.4rem; }
   .facts li { justify-content: start; padding-inline-start: 12%; }
   .facts li:nth-child(3) { border: none; }
@@ -147,8 +146,8 @@ p + p { margin-top: .84em; }
   .join .button { margin-inline-end: .65rem; padding-inline: 1em; }
 }
 @media (max-width: 540px) {
-  .moments { grid-template-columns: 1fr; gap: 12px; margin-block: 1.25rem; }
-  .moments li { min-height: 100px; }
+  .moments { grid-template-columns: 1fr; gap: 8px; margin-block: 1.1rem; }
+  .moments li { min-height: 3.25rem; padding: .6rem; }
 }
 @media (max-width: 380px) {
   .facts svg { display: none; }
