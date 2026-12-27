@@ -2,12 +2,14 @@ import { useState } from 'react'
 import { whatsappNumber, whatsappUrl } from './content/siteContent'
 
 const workshopDate = '18 בינואר 2027'
-const register = whatsappUrl(`היי עמית, אשמח להצטרף לסדנת ״לצאת מהאוטומט״ ב־${workshopDate} בבית של דנה בנס ציונה.`)
+const workshopTime = '19:00–22:00'
+const workshopAddress = 'הבנים 21ב׳, נס ציונה'
+const register = whatsappUrl(`היי עמית, אשמח להצטרף לסדנת ״לצאת מהאוטומט״ ב־${workshopDate} בשעות ${workshopTime} בבית של דנה, ${workshopAddress}.`)
 const question = whatsappUrl('היי עמית, יש לי שאלה לגבי סדנת ״לצאת מהאוטומט״.')
 const event = [
   { icon: 'calendar', value: workshopDate, note: 'יום שני' },
-  { icon: 'pin', value: 'הבית של דנה', note: 'נס ציונה' },
-  { icon: 'clock', value: 'שלוש שעות', note: 'בקבוצה קטנה ואינטימית' },
+  { icon: 'pin', value: 'הבית של דנה', note: workshopAddress },
+  { icon: 'clock', value: <bdi dir="ltr">{workshopTime}</bdi>, note: 'שלוש שעות' },
   { icon: 'heart', value: 'דאנה', note: 'נתינה לפי בחירה' },
 ] as const
 
@@ -61,7 +63,9 @@ export default function App({ hero = 'sunrise' }: { hero?: Hero }) {
   const layout = hero === 'compare' || hero === 'sunrise' ? 'wash' : hero
   return <>
     <header className="wrap top">
-      <img className="logo" src="/brand/amit-biran.webp" alt="עמית בירן — ליווי אישי, הרצאות וסדנאות" width="1893" height="831"/>
+      <a href="/" aria-label="חזרה לעמוד הבית של עמית בירן">
+        <img className="logo" src="/brand/amit-biran.webp" alt="עמית בירן — ליווי אישי, הרצאות וסדנאות" width="1893" height="831"/>
+      </a>
       <a className="contact" href={question} target="_blank" rel="noreferrer"><Icon name="chat"/>שאלה לעמית</a>
     </header>
     {hero === 'compare' && (
@@ -143,11 +147,11 @@ export default function App({ hero = 'sunrise' }: { hero?: Hero }) {
           <div>
             <p className="eyebrow">לצאת מהאוטומט</p>
             <h2>פרטים והרשמה</h2>
-            <p>ניפגש לשלוש שעות של תרגול בקבוצה קטנה בבית של דנה בנס ציונה.</p>
+            <p>ניפגש לשלוש שעות של תרגול בקבוצה קטנה בבית של דנה, ברחוב {workshopAddress}.</p>
           </div>
           <div className="invitation">
-            <h3>{event[0].note}, {event[0].value}</h3>
-            <p><strong>השתתפות בדאנה</strong> · אין מחיר קבוע. בסוף המפגש כל אחד בוחר אם וכמה לתת.</p>
+            <h3>{event[0].note}, {event[0].value}<br/>{event[2].value}</h3>
+            <p><strong>ההשתתפות בדאנה.</strong> אין מחיר קבוע. בסוף המפגש תוכלו לבחור אם וכמה לתת.</p>
             <a className="button" href={register} target="_blank" rel="noreferrer"><Icon name="chat"/>להצטרפות בוואטסאפ</a>
             <a className="phone" href={'tel:+' + whatsappNumber} dir="ltr">052-661-5611</a>
           </div>
