@@ -56,8 +56,8 @@ function ContactLinks() {
 
 type Hero = 'horizon' | 'wash' | 'portrait' | 'sunrise' | 'compare'
 
-export default function App({ hero = 'wash' }: { hero?: Hero }) {
-  const [showSunrise, setShowSunrise] = useState(hero === 'sunrise')
+export default function App({ hero = 'sunrise' }: { hero?: Hero }) {
+  const [showSunrise, setShowSunrise] = useState(hero === 'sunrise' || hero === 'compare')
   const layout = hero === 'compare' || hero === 'sunrise' ? 'wash' : hero
   return <>
     <header className="wrap top">
