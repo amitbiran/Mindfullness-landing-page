@@ -214,3 +214,22 @@ p + p { margin-top: .84em; }
   html { scroll-behavior: smooth; }
   .button, .contact { transition: background-color .18s, color .18s; }
 }
+
+/* Keep keyboard focus distinct on both navy and cream surfaces. */
+.hero .button:focus-visible { outline-color: #253e50; }
+.join .button:focus-visible { outline-color: #f5f1e8; }
+.join .notice { font-size: .92em; line-height: 1.55; margin-top: 1.15em; }
+.join .notice a, .join u { text-decoration: underline; text-underline-offset: .18em; }
+.join .notice + .button { margin-top: 1em; }
+.join .split > div, .host > div { min-width: 0; overflow-wrap: anywhere; }
+.actions, .top { flex-wrap: wrap; }
+@media (max-width: 380px) {
+  .facts li { min-width: 0; padding-inline-start: 0; }
+  .facts li > div { min-width: 0; overflow-wrap: anywhere; }
+  .facts ul { column-gap: 6px; }
+}
+.join .notice a { display: inline-block; min-height: 28px; }
+@media (max-width: 500px) {
+  .join .button { margin-inline-end: 0; }
+  .join .phone { display: block; width: fit-content; }
+}

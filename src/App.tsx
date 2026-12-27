@@ -74,7 +74,7 @@ export default function App({ hero = 'sunrise' }: { hero?: Hero }) {
         <button type="button" aria-pressed={showSunrise} onClick={() => setShowSunrise(true)}>עם שמש וציפורים</button>
       </div>
     )}
-    <main>
+    <main id="content" tabIndex={-1}>
       <section className={`hero ${layout}`} aria-labelledby="title">
         {hero === 'portrait' && <img className="hero-portrait" src="/amit-portrait.png" width="1121" height="1403" alt="עמית בירן"/>}
         {showSunrise && <img className="sunrise" src="/brand/sunrise.webp" alt="" width="960" height="640"/>}
@@ -105,7 +105,7 @@ export default function App({ hero = 'sunrise' }: { hero?: Hero }) {
         <p>מה קורה ברגע שבין מה שהתכוונת לעשות לבין מה שעשית בפועל?</p>
       </section>
 
-      <section className="practice block" id="practice">
+      <section className="practice block" id="practice" tabIndex={-1}>
         <div className="wrap split">
           <div>
             <h2>בסדנה נתרגל:</h2>
@@ -142,7 +142,7 @@ export default function App({ hero = 'sunrise' }: { hero?: Hero }) {
         </div>
       </section>
 
-      <section id="join" className="join">
+      <section id="join" tabIndex={-1} className="join">
         <div className="wrap block split">
           <div>
             <p className="eyebrow">לצאת מהאוטומט</p>
@@ -153,6 +153,7 @@ export default function App({ hero = 'sunrise' }: { hero?: Hero }) {
           <div className="invitation">
             <h3>{event[0].note}, {event[0].value}<br/>{event[2].value}</h3>
             <p><strong>ההשתתפות בדאנה.</strong> אין מחיר קבוע. בסוף המפגש תוכלו לבחור אם וכמה לתת.</p>
+            <p className="notice">מסירת פרטים היא לבחירתכם. אשתמש בפרטי הקשר ובהודעה כדי להשיב ולתאם את ההרשמה. בלי דרך לחזור אליכם לא אוכל לאשר מקום. <a href="/privacy/">מדיניות הפרטיות</a> · <a href="/terms/">תנאי ההשתתפות</a></p>
             <a className="button" href={register} target="_blank" rel="noreferrer"><Icon name="chat"/>להצטרפות בוואטסאפ</a>
             <a className="phone" href={'tel:+' + whatsappNumber} dir="ltr">052-661-5611</a>
           </div>
