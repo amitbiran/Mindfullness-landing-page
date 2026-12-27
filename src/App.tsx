@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { whatsappNumber, whatsappUrl } from './content/siteContent'
 
 const workshopDate = '18 בינואר 2027'
@@ -53,17 +54,26 @@ function ContactLinks() {
   </nav>
 }
 
-type Hero = 'horizon' | 'wash' | 'portrait'
+type Hero = 'horizon' | 'wash' | 'portrait' | 'sunrise' | 'compare'
 
-export default function App({ hero = 'horizon' }: { hero?: Hero }) {
+export default function App({ hero = 'wash' }: { hero?: Hero }) {
+  const [showSunrise, setShowSunrise] = useState(hero === 'sunrise')
+  const layout = hero === 'compare' || hero === 'sunrise' ? 'wash' : hero
   return <>
     <header className="wrap top">
       <img className="logo" src="/brand/wordmark.webp" alt="עמית בירן — ליווי אישי, הרצאות וסדנאות" width="195" height="78"/>
       <a className="contact" href={question} target="_blank" rel="noreferrer"><Icon name="chat"/>שאלה לעמית</a>
     </header>
+    {hero === 'compare' && (
+      <div className="comparison" role="group" aria-label="השוואת עיצוב הפתיחה">
+        <button type="button" aria-pressed={!showSunrise} onClick={() => setShowSunrise(false)}>גלים בלבד</button>
+        <button type="button" aria-pressed={showSunrise} onClick={() => setShowSunrise(true)}>עם שמש וציפורים</button>
+      </div>
+    )}
     <main>
-      <section className={`hero ${hero}`} aria-labelledby="title">
+      <section className={`hero ${layout}`} aria-labelledby="title">
         {hero === 'portrait' && <img className="hero-portrait" src="/amit-portrait.png" width="1121" height="1403" alt="עמית בירן"/>}
+        {showSunrise && <img className="sunrise" src="/brand/sunrise.webp" alt="" width="960" height="640"/>}
         <img className="waves" src="/brand/waves.webp" alt="" width="889" height="514"/>
         <div className="wrap">
           <p className="eyebrow">סדנת זן ומיינדפולנס להכוונת התודעה</p>
