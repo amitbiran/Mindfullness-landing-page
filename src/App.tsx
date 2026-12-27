@@ -148,6 +148,7 @@ export default function App({ hero = 'sunrise' }: { hero?: Hero }) {
             <p className="eyebrow">לצאת מהאוטומט</p>
             <h2>פרטים והרשמה</h2>
             <p>ניפגש לשלוש שעות של תרגול בקבוצה קטנה בבית של דנה, ברחוב {workshopAddress}.</p>
+            <p>הסדנה מתקיימת בקומת הקרקע. בכניסה יש כמה מדרגות. לשאלות על נגישות, <a href={whatsappUrl('היי עמית, אשמח לברר לגבי הנגישות בסדנת ״לצאת מהאוטומט״ ב־18 בינואר.')} target="_blank" rel="noreferrer"><u>כתבו לי בוואטסאפ</u></a> ונמצא יחד פתרון.</p>
           </div>
           <div className="invitation">
             <h3>{event[0].note}, {event[0].value}<br/>{event[2].value}</h3>
