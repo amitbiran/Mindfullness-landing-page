@@ -3,4 +3,7 @@ import '@fontsource-variable/assistant'
 import App from './App'
 import './workshop.css'
 
-createRoot(document.getElementById('root')!).render(<App />)
+const variant = new URLSearchParams(location.search).get('hero')
+const hero = variant === 'wash' || variant === 'portrait' ? variant : 'horizon'
+
+createRoot(document.getElementById('root')!).render(<App hero={hero} />)
