@@ -26,7 +26,7 @@ p + p { margin-top: .84em; }
 .split { display: grid; grid-template-columns: 2fr 3fr; gap: 8%; align-items: center; }
 .top, .actions, .button, .eyebrow, .contact, .more { display: flex; align-items: center; }
 .top { justify-content: space-between; padding-block: 12px; }
-.logo { width: clamp(162px, 15vw, 212px); margin-right: -1.6%; }
+.logo { width: clamp(162px, 15vw, 212px); margin-right: -0.7%; }
 .button, .contact, .more { width: fit-content; gap: .6em; font-weight: 600; min-height: 46px; }
 .contact { padding: .4em 1.2em; font-size: .93rem; border-radius: 2em; border: 1px solid var(--ink); }
 .contact svg, .more svg { width: 1.1em; }
@@ -160,7 +160,7 @@ p + p { margin-top: .84em; }
 }
 @media (max-width: 740px) {
   .top { padding-block: 6px; }
-  .logo { margin-inline-start: -12px; width: 144px; }
+  .logo { margin-inline-start: -6px; width: min(144px, 44vw); }
   .contact { font-size: .85rem; padding: .3em .85em; min-height: 40px; }
   .hero { padding: 2.35rem 0 min(42vw, 235px); }
   .horizon .waves { height: min(42vw, 235px); }

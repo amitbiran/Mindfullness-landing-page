@@ -61,7 +61,7 @@ export default function App({ hero = 'sunrise' }: { hero?: Hero }) {
   const layout = hero === 'compare' || hero === 'sunrise' ? 'wash' : hero
   return <>
     <header className="wrap top">
-      <img className="logo" src="/brand/wordmark.webp" alt="עמית בירן — ליווי אישי, הרצאות וסדנאות" width="195" height="78"/>
+      <img className="logo" src="/brand/amit-biran.webp" alt="עמית בירן — ליווי אישי, הרצאות וסדנאות" width="1893" height="831"/>
       <a className="contact" href={question} target="_blank" rel="noreferrer"><Icon name="chat"/>שאלה לעמית</a>
     </header>
     {hero === 'compare' && (
