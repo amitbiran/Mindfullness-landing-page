@@ -1,9 +1,11 @@
+import { useState } from 'react'
 import { whatsappNumber, whatsappUrl } from './content/siteContent'
 
-const register = whatsappUrl('היי עמית, אשמח להצטרף לסדנת ״לצאת מהאוטומט״ בנס ציונה. אפשר לעדכן אותי כשהתאריך והשעה ייסגרו?')
+const workshopDate = '18 בינואר 2027'
+const register = whatsappUrl(`היי עמית, אשמח להצטרף לסדנת ״לצאת מהאוטומט״ ב־${workshopDate} בבית של דנה בנס ציונה.`)
 const question = whatsappUrl('היי עמית, יש לי שאלה לגבי סדנת ״לצאת מהאוטומט״.')
 const event = [
-  { icon: 'calendar', value: '18 או 19 בינואר 2027', note: 'מועד סופי בהמשך' },
+  { icon: 'calendar', value: workshopDate, note: 'יום שני' },
   { icon: 'pin', value: 'הבית של דנה', note: 'נס ציונה' },
   { icon: 'clock', value: 'שלוש שעות', note: 'בקבוצה קטנה ואינטימית' },
   { icon: 'heart', value: 'דאנה', note: 'נתינה לפי בחירה' },
@@ -26,6 +28,8 @@ const practices = [
 ]
 
 const symbols = {
+  instagram: <><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"/></>,
+  mail: <><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></>,
   calendar: <><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></>,
   pin: <><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></>,
   clock: <><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></>,
@@ -39,27 +43,38 @@ function Icon({ name }: { name: keyof typeof symbols }) {
     stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round">{symbols[name]}</svg>
 }
 
-function Landscape() {
-  return <div className="landscape" aria-hidden="true">
-    <div className="sun" />
-    <svg className="birds" viewBox="0 0 210 120" fill="currentColor">
-      <path d="M8 20Q29 13 50 30Q63 12 89 14Q66 18 51 36Q28 19 8 20Z"/>
-      <path d="M98 58Q116 55 131 69Q147 56 165 60Q143 62 131 74Q118 61 98 58Z"/>
-      <path d="M161 9Q174 5 185 14Q195 2 209 1Q194 5 185 19Q174 9 161 9Z"/>
-    </svg>
-    <img src="/brand/waves.webp" alt="" width="889" height="514" />
-  </div>
+function ContactLinks() {
+  return <nav className="social" aria-label="דרכים נוספות ליצירת קשר">
+    <a href="https://www.instagram.com/amitbiran.mind/" target="_blank" rel="noreferrer">
+      <Icon name="instagram"/><span dir="ltr">@amitbiran.mind</span>
+    </a>
+    <a href="mailto:amit.biran.mind@gmail.com">
+      <Icon name="mail"/><span dir="ltr">amit.biran.mind@gmail.com</span>
+    </a>
+  </nav>
 }
 
-export default function App() {
+type Hero = 'horizon' | 'wash' | 'portrait' | 'sunrise' | 'compare'
+
+export default function App({ hero = 'sunrise' }: { hero?: Hero }) {
+  const [showSunrise, setShowSunrise] = useState(hero === 'sunrise' || hero === 'compare')
+  const layout = hero === 'compare' || hero === 'sunrise' ? 'wash' : hero
   return <>
     <header className="wrap top">
       <img className="logo" src="/brand/wordmark.webp" alt="עמית בירן — ליווי אישי, הרצאות וסדנאות" width="195" height="78"/>
       <a className="contact" href={question} target="_blank" rel="noreferrer"><Icon name="chat"/>שאלה לעמית</a>
     </header>
+    {hero === 'compare' && (
+      <div className="comparison" role="group" aria-label="השוואת עיצוב הפתיחה">
+        <button type="button" aria-pressed={!showSunrise} onClick={() => setShowSunrise(false)}>גלים בלבד</button>
+        <button type="button" aria-pressed={showSunrise} onClick={() => setShowSunrise(true)}>עם שמש וציפורים</button>
+      </div>
+    )}
     <main>
-      <section className="hero" aria-labelledby="title">
-        <Landscape/>
+      <section className={`hero ${layout}`} aria-labelledby="title">
+        {hero === 'portrait' && <img className="hero-portrait" src="/amit-portrait.png" width="1121" height="1403" alt="עמית בירן"/>}
+        {showSunrise && <img className="sunrise" src="/brand/sunrise.webp" alt="" width="960" height="640"/>}
+        <img className="waves" src="/brand/waves.webp" alt="" width="889" height="514"/>
         <div className="wrap">
           <p className="eyebrow">סדנת זן ומיינדפולנס להכוונת התודעה</p>
           <h1 id="title">לצאת מהאוטומט</h1>
@@ -119,6 +134,7 @@ export default function App() {
           <h2>נעים להכיר, אני עמית בירן</h2>
           <p>אני מגיע מעולם ההייטק. למיינדפולנס הגעתי כשחיפשתי דרך להתמודד עם הלחץ שהרגשתי במבחנים ובראיונות עבודה.</p>
           <p>אני מתרגל מדיטציה כבר יותר מעשור. היום אני מורה מוסמך לדהרמה בדרך הזן ומנחה מוסמך למדיטציה ומיינדפולנס.</p>
+          <ContactLinks/>
         </div>
       </section>
 
@@ -130,8 +146,7 @@ export default function App() {
             <p>ניפגש לשלוש שעות של תרגול בקבוצה קטנה בבית של דנה בנס ציונה.</p>
           </div>
           <div className="invitation">
-            <h3>{event[0].value}</h3>
-            <p>שלח לי הודעה בוואטסאפ ואעדכן אותך כשנסגור יום ושעה.</p>
+            <h3>{event[0].note}, {event[0].value}</h3>
             <p><strong>השתתפות בדאנה</strong> · אין מחיר קבוע. בסוף המפגש כל אחד בוחר אם וכמה לתת.</p>
             <a className="button" href={register} target="_blank" rel="noreferrer"><Icon name="chat"/>להצטרפות בוואטסאפ</a>
             <a className="phone" href={'tel:+' + whatsappNumber} dir="ltr">052-661-5611</a>
