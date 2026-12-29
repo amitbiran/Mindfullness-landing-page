@@ -153,7 +153,7 @@ export default function App({ hero = 'sunrise' }: { hero?: Hero }) {
           <div className="invitation">
             <h3>{event[0].note}, {event[0].value}<br/>{event[2].value}</h3>
             <p><strong>ההשתתפות בדאנה.</strong> אין מחיר קבוע. בסוף המפגש תוכלו לבחור אם וכמה לתת.</p>
-            <p className="notice">מסירת פרטים היא לבחירתכם. אשתמש בפרטי הקשר ובהודעה כדי להשיב ולתאם את ההרשמה. בלי דרך לחזור אליכם לא אוכל לאשר מקום. <a href="/privacy/">מדיניות הפרטיות</a> · <a href="/terms/">תנאי ההשתתפות</a></p>
+            <p className="notice">מסירת פרטים היא לבחירתכם. אשתמש בפרטי הקשר ובהודעה כדי להשיב ולתאם את ההרשמה. בלי דרך לחזור אליכם לא אוכל לאשר מקום. <a href="/privacy/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">מדיניות הפרטיות</a> · <a href="/terms/#january" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">תנאי ההשתתפות</a></p>
             <a className="button" href={register} target="_blank" aria-describedby="new-tab" rel="noreferrer"><Icon name="chat"/>להצטרפות בוואטסאפ</a>
             <a className="phone" href={'tel:+' + whatsappNumber} dir="ltr">052-661-5611</a>
           </div>

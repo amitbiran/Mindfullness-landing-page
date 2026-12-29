@@ -16,8 +16,8 @@ if (link && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.protot
   dialog.innerHTML = `
     <h2 id="access-title" tabindex="-1" autofocus>נגישות</h2>
     <p id="access-exemption">העסק זכאי לפטור מהנגשת שירותי אינטרנט בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות.</p>
-    <p id="access-help">ככל שקיים קושי בקבלת המידע באתר, ניתן לפנות אלינו באמצעות <a href="https://wa.me/${whatsappNumber}">וואטסאפ</a> לקבלת מענה מותאם.</p>
-    <a href="/accessibility/">הצהרת נגישות</a>
+    <p id="access-help">ככל שקיים קושי בקבלת המידע באתר, ניתן לפנות אלינו באמצעות <a href="https://wa.me/${whatsappNumber}" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">וואטסאפ</a> לקבלת מענה מותאם.</p>
+    <a href="/accessibility/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">הצהרת נגישות</a>
     <form method="dialog"><button>סגירה</button></form>
   `
   document.body.append(dialog)
