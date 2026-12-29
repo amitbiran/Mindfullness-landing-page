@@ -26,7 +26,7 @@ p + p { margin-top: .84em; }
 .split { display: grid; grid-template-columns: 2fr 3fr; gap: 8%; align-items: center; }
 .top, .actions, .button, .eyebrow, .contact, .more { display: flex; align-items: center; }
 .top { justify-content: space-between; padding-block: 12px; }
-.logo { width: clamp(162px, 15vw, 212px); margin-right: -0.7%; }
+.logo { width: clamp(186px, 17.25vw, 244px); margin-right: -0.7%; }
 .button, .contact, .more { width: fit-content; gap: .6em; font-weight: 600; min-height: 46px; }
 .contact { padding: .4em 1.2em; font-size: .93rem; border-radius: 2em; border: 1px solid var(--ink); }
 .contact svg, .more svg { width: 1.1em; }
@@ -34,6 +34,8 @@ p + p { margin-top: .84em; }
 .eyebrow::before { content: ''; width: 2em; height: 2px; background: var(--clay); }
 .hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(65px, 6vw, 110px) 0 clamp(85px, 8vw, 140px); }
 .hook { font-size: clamp(1.25rem, 2vw, 1.55rem); line-height: 1.52; }
+.group-note { margin-top: 1em; font-weight: 650; color: #874521; font-size: clamp(17px, 1.5vw, 22px); text-wrap: balance; }
+.group-note + .actions { margin-top: 1.1rem; }
 .actions { gap: 1.6rem; margin-top: 1.9rem; }
 .button { display: inline-flex; justify-content: center; padding: .72em 1.55em; border-radius: 2em; background: var(--ink); color: var(--paper); }
 .more { gap: .32em; }
@@ -160,7 +162,7 @@ p + p { margin-top: .84em; }
 }
 @media (max-width: 740px) {
   .top { padding-block: 6px; }
-  .logo { margin-inline-start: -6px; width: min(144px, 44vw); }
+  .logo { margin-inline-start: -6px; width: min(166px, 50.6vw, 89vw - 136px); }
   .contact { font-size: .85rem; padding: .3em .85em; min-height: 44px; }
   .hero { padding: 2.35rem 0 min(42vw, 235px); }
   .horizon .waves { height: min(42vw, 235px); }

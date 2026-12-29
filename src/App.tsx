@@ -83,6 +83,7 @@ export default function App({ hero = 'sunrise' }: { hero?: Hero }) {
           <p className="eyebrow">סדנת זן ומיינדפולנס להכוונת התודעה</p>
           <h1 id="title">לצאת מהאוטומט</h1>
           <p className="hook">כמה זמן עוד תמשיך כאילו הכול כרגיל,<br/> כשעמוק בפנים אתה יודע שמשהו חייב להשתנות?</p>
+          <p className="group-note">שלוש שעות בקבוצה קטנה ואינטימית</p>
           <div className="actions">
             <a className="button" href="#join">לפרטים ולהרשמה <Icon name="left"/></a>
             <a className="more" href="#practice">מה נתרגל? <Icon name="down"/></a>
