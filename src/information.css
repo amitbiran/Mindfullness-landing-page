@@ -14,7 +14,7 @@
   font-size: 17px;
   font-weight: 550;
 }
-.site-footer nav a {
+.site-footer nav :is(a,button) {
   display: inline-flex;
   align-items: center;
   color: inherit;
@@ -23,11 +23,11 @@
   text-decoration-color: #253e5080;
   text-underline-offset: .25em;
 }
-.site-footer nav a:hover, .site-footer nav a[aria-current] {
+.site-footer nav :is(a,button):hover, .site-footer nav a[aria-current] {
   text-decoration-color: currentColor;
   text-decoration-thickness: 2px;
 }
-.site-footer a:focus-visible, .info a:focus-visible {
+.site-footer :is(a,button):focus-visible, .info a:focus-visible {
   outline: 3px solid #874521;
   outline-offset: 4px;
 }
@@ -41,7 +41,7 @@
   padding: 10px 20px;
   transform: translateY(-160%);
 }
-.skip-main:focus {
+.skip-main:focus-visible {
   transform: none;
   outline: 3px solid #874521;
   outline-offset: 3px;
@@ -95,3 +95,41 @@
 @media (forced-colors: active) {
   a:focus-visible { outline: 3px solid Highlight !important; }
 }
+
+.site-footer nav button {
+  border: 0;
+  background: none;
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+.site-footer, .info address a { overflow-wrap: anywhere; }
+html:has(#access-notice[open]) { overflow: hidden; }
+#access-notice {
+  width: min(460px, 100% - 32px);
+  max-height: 88dvh;
+  padding: clamp(20px, 5vw, 34px);
+  border: 0;
+  border-radius: 20px;
+  background: #fffcf6;
+  color: #253e50;
+  font: 450 18px/1.55 'Assistant Variable', Assistant, Arial, sans-serif;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+#access-notice::backdrop { background: #112d4173; }
+#access-notice h2 { margin: 0; font-size: 1.55em; font-weight: 600; letter-spacing: normal; }
+#access-notice p { margin: 14px 0; font: inherit; }
+#access-notice a { display: inline; color: #834422; text-decoration: underline; text-underline-offset: .18em; }
+#access-notice button {
+  margin-top: 18px;
+  background: #253e50;
+  color: white;
+  border: 0;
+  border-radius: 30px;
+  padding-inline: 22px;
+  min-height: 44px;
+  font: inherit;
+  cursor: pointer;
+}
+#access-notice :focus-visible { outline: 3px solid #874521; outline-offset: 3px; }

@@ -10,7 +10,7 @@ main { position:relative; isolation:isolate; min-height:100vh; min-height:100svh
 h1 { font-weight:380; font-size:clamp(46px,6.2vw,94px); letter-spacing:-.045em; line-height:1.1; margin:0 }
 h1 span { font-weight:400; display:block; font-size:clamp(22px,2.1vw,32px); letter-spacing:.005em; margin-bottom:.28em }
 a { color:inherit; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; min-height:46px; gap:.45em }
-a:focus-visible { outline:3px solid #9a5737; outline-offset:6px }
+a:focus-visible { outline:3px solid #874521; outline-offset:6px }
 .meet { margin:clamp(32px,5vh,60px) 0 0; background:#253e50; color:#fffdf7; border-radius:50px; padding:15px 32px; font-size:21px; font-weight:600; gap:1em }
 .meet:hover { background:#345b72 }
 p { margin:10px 0 0; font-size:18px; font-weight:500 }
@@ -44,3 +44,7 @@ svg { width:1.25em; height:1.25em; stroke:currentColor; stroke-width:1.6; fill:n
   .sun { width:25vw; bottom:13%; left:1% }
   .water { height:33% }
 }
+
+main > div, main nav a, main bdi { min-width: 0; max-width: 100%; overflow-wrap: anywhere }
+main nav { flex-wrap: wrap }
+main nav svg { flex-shrink: 0 }

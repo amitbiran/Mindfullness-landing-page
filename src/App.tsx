@@ -47,7 +47,7 @@ function Icon({ name }: { name: keyof typeof symbols }) {
 
 function ContactLinks() {
   return <nav className="social" aria-label="דרכים נוספות ליצירת קשר">
-    <a href="https://www.instagram.com/amitbiran.mind/" target="_blank" rel="noreferrer">
+    <a href="https://www.instagram.com/amitbiran.mind/" aria-label="@amitbiran.mind באינסטגרם" target="_blank" aria-describedby="new-tab" rel="noreferrer">
       <Icon name="instagram"/><span dir="ltr">@amitbiran.mind</span>
     </a>
     <a href="mailto:amit.biran.mind@gmail.com">
@@ -66,7 +66,7 @@ export default function App({ hero = 'sunrise' }: { hero?: Hero }) {
       <a href="/" aria-label="חזרה לעמוד הבית של עמית בירן">
         <img className="logo" src="/brand/amit-biran.webp" alt="עמית בירן — ליווי אישי, הרצאות וסדנאות" width="1893" height="831"/>
       </a>
-      <a className="contact" href={question} target="_blank" rel="noreferrer"><Icon name="chat"/>שאלה לעמית</a>
+      <a className="contact" href={question} target="_blank" aria-describedby="new-tab" rel="noreferrer"><Icon name="chat"/>שאלה לעמית</a>
     </header>
     {hero === 'compare' && (
       <div className="comparison" role="group" aria-label="השוואת עיצוב הפתיחה">
@@ -148,13 +148,13 @@ export default function App({ hero = 'sunrise' }: { hero?: Hero }) {
             <p className="eyebrow">לצאת מהאוטומט</p>
             <h2>פרטים והרשמה</h2>
             <p>ניפגש לשלוש שעות של תרגול בקבוצה קטנה בבית של דנה, ברחוב {workshopAddress}.</p>
-            <p>הסדנה מתקיימת בקומת הקרקע. בכניסה יש כמה מדרגות. לשאלות על נגישות, <a href={whatsappUrl('היי עמית, אשמח לברר לגבי הנגישות בסדנת ״לצאת מהאוטומט״ ב־18 בינואר.')} target="_blank" rel="noreferrer"><u>כתבו לי בוואטסאפ</u></a> ונמצא יחד פתרון.</p>
+            <p>הסדנה מתקיימת בקומת הקרקע. בכניסה יש כמה מדרגות. לשאלות על נגישות, <a href={whatsappUrl('היי עמית, אשמח לברר לגבי הנגישות בסדנת ״לצאת מהאוטומט״ ב־18 בינואר.')} target="_blank" aria-describedby="new-tab" rel="noreferrer"><u>כתבו לי בוואטסאפ</u></a> ונמצא יחד פתרון.</p>
           </div>
           <div className="invitation">
             <h3>{event[0].note}, {event[0].value}<br/>{event[2].value}</h3>
             <p><strong>ההשתתפות בדאנה.</strong> אין מחיר קבוע. בסוף המפגש תוכלו לבחור אם וכמה לתת.</p>
             <p className="notice">מסירת פרטים היא לבחירתכם. אשתמש בפרטי הקשר ובהודעה כדי להשיב ולתאם את ההרשמה. בלי דרך לחזור אליכם לא אוכל לאשר מקום. <a href="/privacy/">מדיניות הפרטיות</a> · <a href="/terms/">תנאי ההשתתפות</a></p>
-            <a className="button" href={register} target="_blank" rel="noreferrer"><Icon name="chat"/>להצטרפות בוואטסאפ</a>
+            <a className="button" href={register} target="_blank" aria-describedby="new-tab" rel="noreferrer"><Icon name="chat"/>להצטרפות בוואטסאפ</a>
             <a className="phone" href={'tel:+' + whatsappNumber} dir="ltr">052-661-5611</a>
           </div>
         </div>
