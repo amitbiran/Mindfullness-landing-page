@@ -1,2 +1,13 @@
 @import '@fontsource-variable/assistant';
 @import './information.css';
+
+.info .brand .logo {
+  display: block;
+  width: clamp(162px, 15vw, 212px);
+  height: auto;
+  margin-right: -0.7%;
+}
+@media (max-width: 740px) {
+  .info .brand .logo { margin-inline-start: -6px; width: min(144px, 44vw); }
+}
+.info main ul { padding-inline-start: 1.3em; }
